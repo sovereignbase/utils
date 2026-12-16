@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.0](https://github.com/sovereignbase/utils/compare/v2.7.0...v2.8.0) (2026-12-16)
+
+
+### Features
+
+* add valueTypeOf property type checks ([d233370](https://github.com/sovereignbase/utils/commit/d2333709ee97b763caf5aa573f4d1c0e08aefd43))
+
 ## [2.7.0](https://github.com/sovereignbase/utils/compare/v2.6.0...v2.7.0) (2026-11-05)
 
 
