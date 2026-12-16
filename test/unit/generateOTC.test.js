@@ -47,7 +47,17 @@ test('generateOTC maps random bytes uniformly across all 32 characters', () => {
 })
 
 test('generateOTC propagates invalid length and Web Crypto quota errors', () => {
-  assert.throws(() => generateOTC(-1), RangeError)
-  assert.throws(() => generateOTC(Infinity), RangeError)
-  assert.throws(() => generateOTC(65_537), { name: 'QuotaExceededError' })
+  for (const length of [-1, Infinity]) {
+    assert.throws(
+      () => generateOTC(length),
+      (error) =>
+        error.name === 'BytecodecError' && error.cause instanceof RangeError
+    )
+  }
+  assert.throws(
+    () => generateOTC(65_537),
+    (error) =>
+      error.name === 'BytecodecError' &&
+      error.cause?.name === 'QuotaExceededError'
+  )
 })
