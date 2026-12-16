@@ -102,6 +102,50 @@ if (isRecord(value)) {
 
 Checks that a value is a plain object record: non-null, not an array, and backed by an `Object` constructor prototype.
 
+### `valueTypeOf()`
+
+Checks whether the value at `object[key]` has the correct type according to
+`isValidIf`. TypeScript can narrow a property's value without reflecting that
+check in the object's type. `valueTypeOf()` makes that type information available:
+
+```ts
+import { valueTypeOf } from '@sovereignbase/utils'
+
+const object: { message: unknown } = { message: 'hello' }
+
+if (typeof object.message === 'string') {
+  object.message.toUpperCase() // OK: the property is string.
+  // @ts-expect-error The object is still typed as { message: unknown }.
+  const validated: { message: string } = object
+}
+
+if (valueTypeOf(object, 'message', (value) => typeof value === 'string')) {
+  const validated: { message: string } = object // OK: the object is refined too.
+}
+```
+
+This works around [TypeScript #42384](https://github.com/microsoft/TypeScript/issues/42384).
+Checks can be chained to build a validator for `unknown` input, with an inferred
+type predicate:
+
+```ts
+import { valueTypeOf } from '@sovereignbase/utils'
+
+const isValidFootage = (frame: unknown) =>
+  frame !== null &&
+  typeof frame === 'object' &&
+  'alice' in frame &&
+  valueTypeOf(frame, 'alice', (value) => typeof value === 'string') &&
+  'bob' in frame &&
+  valueTypeOf(frame, 'bob', (value) => typeof value === 'number')
+
+const validate: (frame: unknown) => frame is { alice: string; bob: number } =
+  isValidFootage
+```
+
+For `unknown` input, establish the object and its keys before calling the helper.
+It reads `object[key]` normally; it does not check property ownership or existence.
+
 ### `safeStructuredClone()`
 
 ```ts
@@ -267,7 +311,8 @@ part of the normal build.
 ## Benchmarks
 
 Run `npm run bench` to benchmark the synchronous utility paths on the current
-machine.
+machine. Includes `valueTypeOf()` versus inline checks for a property and a
+two-property validator over mixed valid and invalid inputs.
 
 ## License
 

@@ -18,6 +18,7 @@ export {
 export { browserHasSovereignbaseDependencies } from './browserHasSovereignbaseDependencies/index.js'
 export { afterIdleFor } from './afterIdleFor/index.js'
 export { isRecord } from './isRecord/index.js'
+export { valueTypeOf } from './valueTypeOf/index.js'
 export { daysAsMilliseconds } from './daysAsMilliseconds/index.js'
 export { waitFor } from './waitFor/index.js'
 export { type BCP47LanguageTag } from './BCP47LanguageTag/index.js'

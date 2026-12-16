@@ -18,6 +18,7 @@ const runtimeExports = [
   'isRecord',
   'prototype',
   'safeStructuredClone',
+  'valueTypeOf',
   'waitFor',
 ]
 
@@ -41,6 +42,18 @@ test('esm and cjs entrypoints behave the same', async () => {
 
   assert.equal(esmApi.isRecord({ ok: true }), cjsApi.isRecord({ ok: true }))
   assert.equal(esmApi.isRecord([]), cjsApi.isRecord([]))
+
+  for (const api of [esmApi, cjsApi]) {
+    const frame = { alice: 'hello', bob: 42 }
+    assert.equal(
+      api.valueTypeOf(frame, 'alice', (value) => typeof value === 'string'),
+      true
+    )
+    assert.equal(
+      api.valueTypeOf(frame, 'bob', (value) => typeof value === 'string'),
+      false
+    )
+  }
 
   const esmLanguages = new esmApi.LanguageBroker('en', ['en', 'fi'])
   const cjsLanguages = new cjsApi.LanguageBroker('en', ['en', 'fi'])

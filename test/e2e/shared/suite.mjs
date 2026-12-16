@@ -51,6 +51,7 @@ export async function runUtilsSuite(api, options = {}) {
     LanguageBroker,
     prototype,
     safeStructuredClone,
+    valueTypeOf,
     waitFor,
   } = api
 
@@ -126,7 +127,26 @@ export async function runUtilsSuite(api, options = {}) {
       'safeStructuredClone export missing'
     )
     assert(typeof waitFor === 'function', 'waitFor export missing')
+    assert(typeof valueTypeOf === 'function', 'valueTypeOf export missing')
   })
+
+  await runTest(
+    'valueTypeOf validates properties across runtime object shapes',
+    () => {
+      const isString = (value) => typeof value === 'string'
+      const frame = Object.freeze({ alice: 'hello', bob: 42 })
+      assertEqual(valueTypeOf(frame, 'alice', isString), true)
+      assertEqual(valueTypeOf(frame, 'bob', isString), false)
+      assertEqual(
+        valueTypeOf(Object.create({ alice: 'inherited' }), 'alice', isString),
+        true
+      )
+      assertEqual(valueTypeOf({}, 'alice', isString), false)
+      const key = Symbol('alice')
+      assertEqual(valueTypeOf({ [key]: 'hello' }, key, isString), true)
+      assertEqual(valueTypeOf(['hello'], 0, isString), true)
+    }
+  )
 
   await runTest('LanguageBroker synchronizes language changes', () => {
     const callbackChanges = []
