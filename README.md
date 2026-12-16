@@ -317,4 +317,8 @@ two-property validator over mixed valid and invalid inputs.
 
 ## License
 
-Apache-2.0
+## License
+
+Licensed under the Apache License, Version 2.0.
+
+Copyright © 2026 Sovereignbase.
