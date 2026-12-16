@@ -125,26 +125,27 @@ if (valueTypeOf(object, 'message', (value) => typeof value === 'string')) {
 ```
 
 This works around [TypeScript #42384](https://github.com/microsoft/TypeScript/issues/42384).
+
 Checks can be chained to build a validator for `unknown` input, with an inferred
 type predicate:
 
 ```ts
 import { valueTypeOf } from '@sovereignbase/utils'
 
-const isValidFootage = (frame: unknown) =>
-  frame !== null &&
-  typeof frame === 'object' &&
-  'alice' in frame &&
-  valueTypeOf(frame, 'alice', (value) => typeof value === 'string') &&
-  'bob' in frame &&
-  valueTypeOf(frame, 'bob', (value) => typeof value === 'number')
+const isValidObject = (object: unknown) =>
+  object !== null &&
+  typeof object === 'object' &&
+  'name' in object &&
+  valueTypeOf(object, 'name', (value) => typeof value === 'string') &&
+  'age' in object &&
+  valueTypeOf(object, 'age', (value) => typeof value === 'number')
 
-const validate: (frame: unknown) => frame is { alice: string; bob: number } =
-  isValidFootage
+const validate: (object: unknown) => object is { name: string; age: number } =
+  isValidObject
 ```
 
 For `unknown` input, establish the object and its keys before calling the helper.
-It reads `object[key]` normally; it does not check property ownership or existence.
+It reads `object[key]` without checking property ownership or existence.
 
 ### `safeStructuredClone()`
 
