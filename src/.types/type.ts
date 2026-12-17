@@ -35,3 +35,6 @@ export type DeepReadonly<T> = T extends (...args: any[]) => any
   : T extends object
     ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
     : T
+
+/** A value whose identity is the value itself. */
+export type Autonymous = string | number

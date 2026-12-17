@@ -49,7 +49,7 @@
     "prepublishOnly": "npm run test && npm run bench"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.12.0",
+    "@cloudflare/vitest-plugin": "^1.12.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@playwright/test": "^1.66.0",
@@ -63,7 +63,7 @@
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "wrangler": "^4.174.0"
+    "wrangler": "^4.175.0"
   },
   "repository": {
     "type": "git",
