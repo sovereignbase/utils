@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.9.0](https://github.com/sovereignbase/utils/compare/v2.8.0...v2.9.0) (2026-12-17)
+
+
+### Features
+
+* **types:** add Autonymous type ([c15665b](https://github.com/sovereignbase/utils/commit/c15665b1ab04cb1ae3bf7e4a4f6a416e54ae6d41))
+
 ## [2.8.0](https://github.com/sovereignbase/utils/compare/v2.7.0...v2.8.0) (2026-12-16)
 
 
